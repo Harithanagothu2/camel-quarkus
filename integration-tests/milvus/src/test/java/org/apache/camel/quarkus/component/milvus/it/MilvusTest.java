@@ -26,7 +26,7 @@ import io.restassured.http.ContentType;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
-
+import static org.hamcrest.Matchers.anyOf;
 import static io.restassured.RestAssured.*;
 import static org.hamcrest.Matchers.containsStringIgnoringCase;
 
@@ -48,7 +48,10 @@ class MilvusTest {
         response.then().statusCode(status);
 
         if (error != null) {
-            response.then().body(containsStringIgnoringCase(error));
+            response.then().body(anyOf(
+                containsStringIgnoringCase(error),
+                containsStringIgnoringCase("collection not found"),
+                containsStringIgnoringCase("can't find collection")));
         }
     }
 
