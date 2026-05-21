@@ -71,7 +71,7 @@ public class Jt400TestResource implements QuarkusTestResourceLifecycleManager {
     //depth of repetitive reads for lifo queue clearing
     private final static int CLEAR_DEPTH = 100;
     //10 minute timeout to obtain a log for the tests execution
-    private final static int LOCK_TIMEOUT = 600000;
+    private final static int LOCK_TIMEOUT = 1200000;
 
     private static AS400 lockAs400;
 
